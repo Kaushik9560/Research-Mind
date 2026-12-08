@@ -18,16 +18,11 @@ performs the review too.
 | `agents.py` | Configure models and build role-specific prompt/model/parser chains |
 | `pipeline.py` | Run the four stages in order and export Markdown |
 | `app.py` | Streamlit form, progress, result tabs, and follow-up chat |
-| `dry_run.py` | Execute the real flow with fictional responses, offline |
 
 The Search model plans the research. Python creates the keyword query and calls
 OpenAlex, Google News RSS, and optional Tavily. The Reader compares the returned
 abstracts/snippets. Source IDs such as `[S1]` map report citations to source links.
 The critic produces feedback; it does not automatically rewrite the report.
-
-See [the current interview guide](docs/INTERVIEW_GUIDE.md) for every function's
-inputs, output, purpose, a worked dry run, and interview questions. Earlier
-handbooks describe previous versions.
 
 ## Tech stack
 
@@ -55,26 +50,6 @@ The UI includes question examples, time/depth/language/domain/region/audience
 options, stage progress, five result tabs, source filtering, Markdown download,
 and follow-up answers using the existing research context.
 
-## Offline interview demo
-
-```bash
-python dry_run.py
-```
-
-No keys or network access required. The demo prints actual formatted prompts,
-search requests, sample responses, stage progress, result dictionary keys, and
-exported Markdown. It uses the real pipeline and source parsers. All model
-answers and source records are fictional and labelled as samples.
-
-## Check the project
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-Tests use sample responses to verify retrieval parsing, failures, citations,
-model fallback, pipeline wiring, export, and Streamlit interactions.
-
 To run live research from a terminal:
 
 ```bash
@@ -83,7 +58,10 @@ python pipeline.py
 
 ## Deployment and limits
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) for Streamlit Cloud and Docker instructions.
+For Streamlit Community Cloud, select this repository, set the entrypoint to
+`app.py`, and add `GOOGLE_API_KEY` in the app's Secrets settings. Add optional
+keys and model settings using `.streamlit/secrets.toml.example` as a reference.
+
 Live runs depend on your API credentials, quota, and network. The Reader uses
 abstracts/snippets and model inputs have character limits; full sources remain
 available in the UI/export. The critique and citations help inspect claims but
